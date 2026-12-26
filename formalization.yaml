@@ -1,0 +1,107 @@
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 201: Exact Finite Rank Formula"
+  description: >-
+    A finite rational row-space characterization of the
+    extremal progression-free subset-size function in
+    a labelled formulation associated with Erdos Problem
+    201. Every admissible relation system is realized
+    by distinct integers, and its extremal value agrees
+    with the corresponding finite algebraic formula.
+  authors:
+    - "Humza Anwar"
+  responsible_maintainers:
+    - "Humza Anwar"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["11B25", "11B30", "05D99", "03B35"]
+
+sources:
+  - title: "Erdos Problem 201"
+    type: web page
+    relationship: adapts
+    location: "https://www.erdosproblems.com/201"
+    note: "Labelled finite-value formulation; not the asymptotic conjecture."
+
+  - title: "A Survey of Problems in Combinatorial Number Theory"
+    authors: ["Paul Erdos"]
+    type: paper
+    relationship: background
+    location: "https://combinatorica.hu/~p_erdos/1980-03.pdf"
+
+  - title: "Linear Problems in Combinatorial Number Theory"
+    authors: ["Janos Komlos", "M. Sulyok", "Endre Szemeredi"]
+    type: paper
+    relationship: background
+    location: "https://doi.org/10.1007/BF01895954"
+
+  - title: "Combinatorics and Linear Algebra of Freiman's Isomorphism"
+    authors: ["Sergei Konyagin", "Vsevolod Lev"]
+    type: paper
+    relationship: background
+    location: "https://doi.org/10.1112/S0025579300015709"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/201.lean"
+    relationship: other
+    note: "Related upstream statement; direct formal equivalence remains pending."
+
+status:
+  scope: >-
+    Unconditional finite rank characterization in the
+    labelled formulation. No claimed resolution of the
+    original asymptotic question, sharp coordinate bound,
+    or established mathematical novelty.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "ChatGPT and local Lean verification"
+      tool_setup: "Human-directed AI-assisted construction and iterative Lean checking."
+  spend_usd: "Not separately tracked"
+  notes: "The maintainer executed local Lean kernel and axiom audits."
+
+fidelity:
+  divergences: >-
+    Uses a labelled integer configuration formulation.
+    Direct equivalence to the upstream definition
+    and the historical asymptotic question are not
+    formalized in this submission.
+
+review:
+  status: self-assessed
+  reviewers: ["Humza Anwar"]
+  notes: >-
+    Original V002 passed seven local axiom audits.
+    Independent registry verification and novelty
+    assessment remain pending.
+
+alignment:
+  namespace: "Erdos201Exact"
+  statements:
+    - source: "Finite integer realization theorem"
+      lean: "Erdos201Exact.realize_admissible"
+      module: "Solution"
+      status: proved
+
+    - source: "Exact finite value-set characterization"
+      lean: "Erdos201Exact.exact_value_sets"
+      module: "Solution"
+      status: proved
+
+    - source: "Erdos 201 labelled finite-value formula"
+      lean: "Erdos201Exact.erdos_201_labelled"
+      module: "Solution"
+      status: proved
+
+acknowledgements: >-
+  Mathlib contributors, the Formal Conjectures authors,
+  prior mathematical researchers, and AI-assisted
+  mathematical development.
